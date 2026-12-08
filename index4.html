@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d12">
+<title>X TBSM 2 — One Class, One Story</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --bg:#100d12;
+ --panel:#19151c;
+ --red:#ed344e;
+ --red2:#ff6475;
+ --white:#f8f4f4;
+ --muted:#aaa1a8;
+ --line:rgba(255,255,255,.11);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1120px,90%);margin:auto}
+.red{color:var(--red2)}
+.eyebrow{
+ color:var(--red2);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:3px;
+ text-transform:uppercase;
+}
+h1,h2,h3{line-height:1.2}
+h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(30px,5vw,48px);
+ margin:12px 0;
+}
+.desc{color:var(--muted);line-height:1.9;font-size:14px}
+section{padding:90px 0;border-bottom:1px solid var(--line)}
+.section-head{margin-bottom:35px}
+.section-head p{max-width:570px}
+
+/* BACKGROUND */
+body:before{
+ content:"";
+ position:fixed;
+ width:450px;height:450px;
+ background:radial-gradient(circle,rgba(237,52,78,.12),transparent 70%);
+ top:10%;left:-200px;
+ pointer-events:none;z-index:-1;
+}
+body:after{
+ content:"";
+ position:fixed;
+ width:400px;height:400px;
+ background:radial-gradient(circle,rgba(237,52,78,.09),transparent 70%);
+ bottom:0;right:-200px;
+ pointer-events:none;z-index:-1;
+}
+
+/* NAVBAR */
+header{
+ position:fixed;top:0;left:0;width:100%;
+ z-index:1000;
+ background:rgba(16,13,18,.88);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
+}
+.nav{
+ height:70px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+}
+.brand{font-size:17px;font-weight:800;letter-spacing:1px}
+.brand span{color:var(--red2)}
+.menu-btn{
+ width:42px;height:42px;
+ border:1px solid var(--line);
+ background:var(--panel);
+ color:white;border-radius:12px;
+ font-size:22px;
+}
+.nav-links{
+ display:flex;gap:23px;align-items:center;
+ font-size:12px;color:var(--muted);
+}
+.nav-links a:hover{color:var(--red2)}
+.menu-panel{
+ display:none;
+ position:absolute;right:5%;top:62px;
+ background:#211b24;
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:12px;
+ width:210px;
+ max-height:75vh;overflow:auto;
+ box-shadow:0 15px 50px #000;
+}
+.menu-panel.open{display:grid}
+.menu-panel a{
+ padding:11px;border-radius:8px;
+ font-size:13px;
+}
+.menu-panel a:hover{background:#3a202b;color:var(--red2)}
+
+/* HERO */
+.hero{
+ padding:115px 0 65px;
+ min-height:100vh;
+ display:flex;align-items:center;
+}
+.hero-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:45px;align-items:center;
+}
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(55px,8vw,95px);
+ letter-spacing:-4px;
+ margin:18px 0;
+}
+.hero h1 span{
+ color:var(--red2);
+ text-shadow:0 0 35px rgba(237,52,78,.35);
+}
+.hero .intro{color:var(--muted);line-height:1.9;max-width:450px;font-size:14px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:13px 19px;border-radius:9px;
+ font-size:12px;font-weight:800;
+ border:1px solid var(--line);
+ transition:.3s;
+}
+.btn-primary{
+ background:linear-gradient(120deg,#a91632,#fa405c);
+ border:0;color:white;
+ box-shadow:0 8px 30px rgba(237,52,78,.22);
+}
+.btn:hover{transform:translateY(-3px)}
+.hero-stats{
+ display:flex;gap:30px;margin-top:38px;
+}
+.stat strong{font-size:25px;display:block}
+.stat small{color:var(--muted);font-size:10px;letter-spacing:1px}
+
+/* HERO GALLERY */
+.hero-gallery{
+ display:grid;
+ grid-template-columns:1.2fr .8fr;
+ grid-template-rows:190px 190px;
+ gap:12px;
+}
+.hero-gallery img{
+ width:100%;height:100%;object-fit:cover;
+ border-radius:13px;
+ border:1px solid var(--line);
+}
+.hero-gallery img:first-child{grid-row:span 2}
+.photo-label{
+ position:absolute;bottom:12px;left:12px;
+ background:rgba(0,0,0,.65);
+ padding:8px 12px;border-radius:7px;font-size:10px;
+}
+.photo-wrap{position:relative;min-height:0;overflow:hidden;border-radius:13px}
+.photo-wrap img{transition:.5s}
+.photo-wrap:hover img{transform:scale(1.05)}
+
+/* CARDS */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{
+ background:linear-gradient(145deg,#201a23,#17131a);
+ border:1px solid var(--line);
+ border-radius:14px;padding:22px;
+ transition:.3s;
+}
+.card:hover{
+ transform:translateY(-5px);
+ border-color:rgba(237,52,78,.55);
+ box-shadow:0 12px 35px rgba(237,52,78,.07);
+}
+.card h3{font-size:15px;margin-bottom:9px}
+.card p{font-size:12px;line-height:1.8;color:var(--muted)}
+.card-number{color:var(--red2);font-size:11px;font-weight:800;letter-spacing:2px}
+
+/* MEMBERS */
+.search{
+ width:100%;padding:14px 16px;
+ border:1px solid var(--line);
+ background:var(--panel);color:white;
+ border-radius:10px;outline:none;margin-bottom:18px;
+}
+.members{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.member{
+ padding:17px 10px;
+ text-align:center;
+ background:#1c171f;
+ border:1px solid var(--line);
+ border-radius:11px;
+ font-size:12px;
+}
+.member span{display:block;color:var(--red2);font-size:10px;margin-bottom:7px;font-weight:800}
+.member:hover{border-color:var(--red)}
+
+/* TEACHERS */
+.teacher-icon{
+ width:42px;height:42px;border-radius:12px;
+ display:grid;place-items:center;
+ background:rgba(237,52,78,.15);
+ color:var(--red2);font-weight:800;margin-bottom:15px;
+}
+
+/* AGENDA */
+.field{
+ width:100%;padding:12px;
+ border-radius:8px;border:1px solid var(--line);
+ background:#120f15;color:white;margin:8px 0 15px;
+ outline:none;
+}
+.agenda-item{
+ display:flex;justify-content:space-between;
+ gap:12px;align-items:center;
+ border-bottom:1px solid var(--line);
+ padding:15px 0;font-size:13px;
+}
+.delete{
+ color:var(--red2);border:0;background:none;
+ font-size:12px;
+}
+
+/* GALLERY */
+.gallery{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:13px;
+}
+.gallery figure{overflow:hidden;border-radius:12px;background:var(--panel)}
+.gallery img{width:100%;height:210px;object-fit:cover;display:block;transition:.5s}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{padding:13px;font-size:11px;color:var(--muted)}
+
+/* SCHEDULE */
+.schedule{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.day{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:12px;padding:17px;
+}
+.day.today{border-color:var(--red);background:#281720}
+.day small{color:var(--red2);font-weight:800;font-size:10px;letter-spacing:2px}
+.day h3{font-size:16px;margin:10px 0}
+.day p{font-size:12px;color:var(--muted);line-height:1.8}
+
+/* YEARBOOK */
+.yearbook{
+ padding:35px;border-radius:18px;
+ border:1px solid rgba(237,52,78,.3);
+ background:linear-gradient(120deg,#30151e,#1a151d);
+}
+.yearbook h2{max-width:500px}
+
+/* APPRECIATION */
+.result-card{
+ padding:16px;border:1px solid var(--line);
+ background:#241a22;border-radius:12px;margin-top:12px;
+}
+
+/* SECRET */
+.secret{
+ text-align:center;padding:40px;
+ border:1px solid rgba(237,52,78,.3);
+ background:linear-gradient(140deg,#28141e,#17131a);
+ border-radius:18px;
+}
+.secret-message{display:none;margin-top:25px}
+.secret-message.show{display:block}
+
+/* MESSAGE */
+.message-list{margin-top:20px}
+.message-item{
+ padding:15px;border-bottom:1px solid var(--line);
+ font-size:13px;
+}
+.message-item strong{color:var(--red2)}
+.counter{font-size:10px;color:var(--muted);text-align:right}
+
+/* TIKTOK */
+.tiktok{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:20px;padding:30px;
+ background:linear-gradient(110deg,#241720,#17141b);
+ border:1px solid rgba(255,255,255,.15);
+ border-radius:17px;
+}
+.tiktok-logo{
+ width:65px;height:65px;flex-shrink:0;
+ border-radius:17px;background:#080808;
+ display:grid;place-items:center;font-size:35px;
+ color:white;text-shadow:-3px 2px #00e5ed,3px -2px #ff3155;
+}
+.tiktok-content{flex:1}
+
+/* FOOTER */
+footer{padding:50px 0;text-align:center}
+footer p{color:var(--muted);font-size:11px;line-height:2}
+.footer-brand{font-weight:800;font-size:23px;margin-bottom:12px}
+
+/* MUSIC */
+.music-player{
+ position:fixed;bottom:15px;left:15px;
+ z-index:900;
+ display:flex;align-items:center;gap:9px;
+ background:rgba(30,23,32,.95);
+ border:1px solid var(--line);
+ padding:9px 12px;border-radius:13px;
+ box-shadow:0 5px 25px #0008;
+}
+.music-player button{
+ border:0;background:none;color:white;
+ font-size:17px;padding:3px;
+}
+.music-player small{font-size:9px;color:var(--muted)}
+.music-player input{width:55px;accent-color:var(--red)}
+
+/* ANIMATION */
+.reveal{
+ opacity:0;transform:translateY(25px);
+ transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+#topBtn{
+ position:fixed;bottom:85px;right:18px;
+ border:1px solid var(--line);
+ background:#281720;color:white;
+ width:40px;height:40px;border-radius:50%;
+ display:none;z-index:800;
+}
+
+/* MOBILE */
+@media(max-width:750px){
+ .nav-links{display:none}
+ .hero{min-height:auto;padding-top:125px}
+ .hero-grid{grid-template-columns:1fr;gap:35px}
+ .hero h1{font-size:67px}
+ .hero-gallery{grid-template-rows:145px 145px}
+ .grid-3{grid-template-columns:repeat(2,1fr)}
+ .members{grid-template-columns:repeat(2,1fr)}
+ .gallery{grid-template-columns:repeat(2,1fr)}
+ .gallery img{height:155px}
+ .schedule{grid-template-columns:repeat(2,1fr)}
+ section{padding:70px 0}
+ .tiktok{align-items:flex-start;flex-wrap:wrap}
+ .music-player{bottom:10px;left:10px}
+}
+@media(max-width:400px){
+ .hero h1{font-size:56px}
+ .grid-2{grid-template-columns:1fr}
+ .gallery{gap:8px}
+ .gallery img{height:130px}
+ .schedule{gap:8px}
+ .hero-stats{gap:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#home" class="brand">X <span>TBSM 2</span></a>
+  <nav class="nav-links">
+   <a href="#about">Tentang</a>
+   <a href="#members">Anggota</a>
+   <a href="#gallery">Galeri</a>
+   <a href="#schedule">Jadwal</a>
+   <a href="#tiktok">TikTok</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+  <div class="menu-panel" id="menuPanel">
+   <a href="#home">01. Beranda</a>
+   <a href="#about">02. Tentang kelas</a>
+   <a href="#members">03. Anggota</a>
+   <a href="#teachers">04. Guru</a>
+   <a href="#info">05. Info kelas</a>
+   <a href="#garage">06. Kegiatan</a>
+   <a href="#agenda">07. Agenda</a>
+   <a href="#gallery">08. Galeri</a>
+   <a href="#schedule">09. Jadwal</a>
+   <a href="#yearbook">10. Yearbook</a>
+   <a href="#appreciation">11. Apresiasi</a>
+   <a href="#secret">12. Secret Room</a>
+   <a href="#messages">13. Dinding pesan</a>
+   <a href="#tiktok">14. TikTok kelas</a>
+   <a href="#creator">15. Pembuat</a>
+  </div>
+ </div>
+</header>
+
+<!-- HERO -->
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="eyebrow">SMK MUHAMMADIYAH 7 GONDANGLEGI</div>
+  <div class="hero-grid">
+   <div class="reveal">
+    <div class="eyebrow">THE CLASS EXPERIENCE · 2026—2028</div>
+    <h1>X TBSM <span>2.</span></h1>
+    <h3 style="letter-spacing:5px;font-size:14px">ONE CLASS.<br>ONE STORY.</h3>
+    <p class="intro" style="margin-top:20px">
+     Bukan sekadar teman sekelas. Ini tentang perjalanan,
+     tawa, perjuangan, dan cerita yang akan selalu diingat.
+    </p>
+    <div class="buttons">
+     <a href="#gallery" class="btn btn-primary">Jelajahi cerita ↗</a>
+     <a href="#members" class="btn">Kenali anggota</a>
+    </div>
+    <div class="hero-stats">
+     <div class="stat"><strong>20</strong><small>ANGGOTA KELAS</small></div>
+     <div class="stat"><strong>01</strong><small>KELUARGA</small></div>
+     <div class="stat"><strong>∞</strong><small>KENANGAN</small></div>
+    </div>
+   </div>
+
+   <div class="hero-gallery reveal">
+    <div class="photo-wrap">
+     <img src="foto1.jpg" alt="Foto kebersamaan kelas">
+     <div class="photo-label">01 / OUR SCHOOL</div>
+    </div>
+    <div class="photo-wrap">
+     <img src="foto2.jpg" alt="Momen kelas">
+     <div class="photo-label">02 / FRIENDSHIP</div>
+    </div>
+    <div class="photo-wrap">
+     <img src="foto3.jpg" alt="Kenangan kelas">
+     <div class="photo-label">03 / MEMORIES</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+ <div class="container reveal">
+  <div class="section-head">
+   <div class="eyebrow">01 / ABOUT OUR CLASS</div>
+   <h2>Tempat cerita<br><span class="red">kita dimulai.</span></h2>
+   <p class="desc">
+    Kami adalah keluarga kecil dari kelas X TBSM 2,
+    jurusan Teknik dan Bisnis Sepeda Motor. Di sini tersimpan
+    dokumentasi perjalanan, kebersamaan, dan momen-momen sederhana
+    yang berarti.
+   </p>
+  </div>
+  <div class="grid-3">
+   <div class="card"><div class="card-number">01</div><h3>X TBSM 2</h3><p>Satu kelas yang menyimpan banyak cerita.</p></div>
+   <div class="card"><div class="card-number">02</div><h3>2026—2028</h3><p>Perjalanan angkatan yang akan terus dikenang.</p></div>
+   <div class="card"><div class="card-number">03</div><h3>ONE FAMILY</h3><p>Bersama belajar, tumbuh, dan berkembang.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- MEMBERS -->
+<section id="members">
+ <div class="container reveal">
+  <div class="section-head">
+   <div class="eyebrow">02 / THE PEOPLE</div>
+   <h2>Kenali <span class="red">kami.</span></h2>
+   <p class="desc">20 nama, satu ruang belajar, dan banyak cerita yang sedang ditulis.</p>
+  </div>
+  <input class="search" id="searchMember" placeholder="⌕  Cari nama siswa...">
+  <div class="members" id="memberList"></div>
+ </div>
+</section>
+
+<!-- TEACHERS -->
+<section id="teachers">
+ <div class="container reveal">
+  <div class="section-head">
+   <div class="eyebrow">03 / THE GUIDES</div>
+   <h2>Guru & <span class="red">pembimbing.</span></h2>
+   <p class="desc">Terima kasih atas arahan dan ilmu yang dibagikan selama perjalanan belajar.</p>
+  </div>
+  <div class="grid-3">
+   <div class="card"><div class="teacher-icon">1</div><div class="card-number">WALI KELAS</div><h3>?</h3><p>Pendamping perjalanan kelas X TBSM 2.</p></div>
+   <div class="card"><div class="teacher-icon">EK</div><div class="card-number">GURU KEJURUAN</div><h3>Evan Kusumawardani</h3><p>Pembelajaran bidang kejuruan.</p></div>
+   <div class="card"><div class="teacher-icon">MG</div><div class="card-number">GURU KEJURUAN</div><h3>Muhammad Ghozali</h3><p>Pembelajaran bidang kejuruan</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- INFO -->
+<section id="info">
+ <div class="container reveal">
+  <div class="section-head">
+   <div class="eyebrow">04 / CLASS BULLETIN</div>
+   <h2>Info <span class="red">kelas.</span></h2>
+   <p class="desc">Kabar terbaru dan pengingat untuk seluruh kelas.</p>
+  </div>
+  <div class="grid-3">
+   <div class="card"><div class="card-number">WEBSITE UPDATE</div><h3>Selamat datang di ruang digital X TBSM 2.</h3><p>Galeri, musik, agenda, dan dokumentasi kelas berada dalam satu tempat.</p></div>
+   <div class="card"><div class="card-number">PENGINGAT</div><h3>Periksa jadwal sebelum berangkat.</h3><p>Gunakan jadwal terbaru dari sekolah atau wali kelas sebagai acuan utama.</p></div>
+   <div class="card"><div class="card-number">DOKUMENTASI</div><h3>Simpan momen baik-baik.</h3><p>Foto kegiatan, praktik, dan kebersamaan kelas dikumpulkan di galeri.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- GARAGE -->
+<section id="garage">
+ <div class="container reveal">
+  <div class="section-head">
+   <div class="eyebrow">05 / CLASS ACTIVITIES</div>
+   <h2>Our <span class="red">Activities.</span></h2>
+   <p class="desc">Ruang dokumentasi pengalaman, pembelajaran, dan kebersamaan.</p>
+  </div>
+  <div class="grid-3">
+   <div class="card"><div class="card-number">01</div><h3>KEBERSAMAAN</h3><p>Momen sederhana bersama teman-teman kelas.</p></div>
+   <div class="card"><div class="card-number">02</div><h3>PENGALAMAN</h3><p>Perjalanan dan kegiatan di luar kelas.</p></div>
+   <div class="card"><div class="card-number">03</div><h3>PEMBELAJARAN</h3><p>Belajar dan berkembang bersama.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda">
+ <div class="container reveal">
+  <div class="section-head">
+   <div class="eyebrow">06 / CLASS AGENDA</div>
+   <h2>Agenda <span class="red">kelas.</span></h2>
+   <p class="desc">Catat kegiatan kelas lengkap dengan tanggalnya.</p>
+  </div>
+  <div class="grid-2">
+   <div class="card">
+    <div class="card-number">YOUR DEVICE</div>
+    <h3>Tambah agenda</h3>
+    <input id="agendaName" class="field" placeholder="Nama kegiatan">
+    <input id="agendaDate" class="field" type="date">
+    <textarea id="agendaNote" class="field" placeholder="Catatan (opsional)" rows="3"></textarea>
+    <button class="btn btn-primary" id="addAgenda">Simpan agenda +</button>
+   </div>
+   <div class="card">
+    <div class="card-number">LOCAL STORAGE</div>
+    <h3>Daftar agenda</h3>
+    <button class="delete" id="clearAgenda">Hapus semua</button>
+    <div id="agendaList" class="desc" style="margin-top:15px">Belum ada agenda.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+ <div class="container reveal">
+  <div class="section-head">
+   <div class="eyebrow">07 / OUR MOMENTS</div>
+   <h2>Galeri <span class="red">cerita.</span></h2>
+   <p class="desc">Potongan momen dari perjalanan dan kebersamaan kelas.</p>
+  </div>
+  <div class="gallery">
+   <figure><img src="foto4.jpg" alt="Foto 4"><figcaption>01 / SCHOOL MOMENT</figcaption></figure>
+   <figure><img src="foto5.jpg" alt="Foto 5"><figcaption>02 / TOGETHER</figcaption></figure>
+   <figure><img src="foto6.jpg" alt="Foto 6"><figcaption>03 / AUTOMOTIVE</figcaption></figure>
+   <figure><img src="foto7.jpg" alt="Foto 7"><figcaption>04 / GOOD TIMES</figcaption></figure>
+   <figure><img src="foto8.jpg" alt="Foto 8"><figcaption>05 / MEMORIES</figcaption></figure>
+   <figure><img src="foto9.jpg" alt="Foto 9"><figcaption>06 / CLASS FAMILY</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+ <div class="container reveal">
+  <div class="section-head">
+   <div class="eyebrow">08 / OUR DAILY ROUTINE</div>
+   <h2>Jadwal <span class="red">pelajaran.</span></h2>
+   <p class="desc">Jadwal kelas X TBSM 2. Hari ini otomatis ditandai.</p>
+  </div>
+  <div class="schedule" id="scheduleList">
+   <div class="day" data-day="1"><small>SENIN</small><h3>Pelajaran</h3><p>Bahasa Indonesia, IPAS</p></div>
+   <div class="day" data-day="2"><small>SELASA</small><h3>Pelajaran</h3><p>PJOK, DPDSSM</p></div>
+   <div class="day" data-day="3"><small>RABU</small><h3>Pelajaran</h3><p>DTSM</p></div>
+   <div class="day" data-day="4"><small>KAMIS</small><h3>Pelajaran</h3><p>Bahasa Inggris, Informatika</p></div>
+   <div class="day" data-day="5"><small>JUMAT</small><h3>Pelajaran</h3><p>PPKN, PAI, KMBA</p></div>
+   <div class="day" data-day="6"><small>SABTU</small><h3>Pelajaran</h3><p>Cooding, Seni Rupa, Matematika</p></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+   <h3>Ketentuan seragam</h3>
+   <p>Senin–Selasa: Putih abu-abu<br>
+   Rabu: Seragam praktik<br>
+   Kamis: Seragam kejuruan<br>
+   Jumat: Seragam praktik<br>
+   Sabtu: Putih hitam</p>
+  </div>
+ </div>
+</section>
+
+<!-- YEARBOOK -->
+<section id="yearbook">
+ <div class="container reveal">
+  <div class="yearbook">
+   <div class="eyebrow">09 / OUR YEARBOOK</div>
+   <h2>Masih banyak halaman yang akan <span class="red">kita isi.</span></h2>
+   <p class="desc">Setiap foto, kegiatan, dan cerita kecil bisa menjadi bagian dari kenangan angkatan ini.</p>
+   <div class="grid-3" style="margin-top:30px">
+    <div><div class="card-number">2026</div><h3>Awal perjalanan</h3><p>Mulai membangun cerita.</p></div>
+    <div><div class="card-number">2027</div><h3>Terus berkembang</h3><p>Belajar dan tumbuh bersama.</p></div>
+    <div><div
+    class="card-number">2028</div><h3>Babak baru</h3><p>Menuju masa depan.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- APPRECIATION -->
+<section id="appreciation">
+ <div class="container reveal">
+  <div class="section-head">
+   <div class="eyebrow">10 / CLASS APPRECIATION</div>
+   <h2>Kartu <span class="red">apresiasi.</span></h2>
+   <p class="desc">Buat ucapan positif untuk teman sekelas.</p>
+  </div>
+  <div class="card">
+   <label>Pilih teman</label>
+   <select class="field" id="appName"></select>
+   <label>Jenis apresiasi</label>
+   <select class="field" id="appType">
+    <option>Teman terbaik</option>
+    <option>Paling membantu</option>
+    <option>Paling nakal</option>
+    <option>Paling rajin</option>
+    <option>Teman inspiratif</option>
+   </select>
+   <button class="btn btn-primary" id="makeApp">Buat kartu apresiasi ✳</button>
+   <div id="appResults"></div>
+  </div>
+ </div>
+</section>
+
+<!-- SECRET -->
+<section id="secret">
+ <div class="container reveal">
+  <div class="secret">
+   <div class="eyebrow">HIDDEN CORNER</div>
+   <h2>Ada satu ruang kecil<br>untuk <span class="red">kenangan.</span></h2>
+   <p class="desc">Bukan rahasia besar. Hanya tempat menyimpan pesan sederhana untuk teman sekelas.</p>
+   <button class="btn btn-primary" id="secretBtn" style="margin-top:25px">Buka Secret Room ↗</button>
+   <div class="secret-message" id="secretMessage">
+    <div style="font-size:35px">✳</div>
+    <h3>Untuk seluruh X TBSM 2</h3>
+    <p class="desc" style="margin-top:12px">
+     Terima kasih sudah menjadi bagian dari cerita ini.
+     Semoga yang kita ingat bukan cuma foto, tetapi juga bantuan kecil,
+     tawa, dan proses belajar bersama.
+    </p>
+    <button class="btn" id="closeSecret" style="margin-top:20px">Tutup ruang ini ×</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- MESSAGE WALL -->
+<section id="messages">
+ <div class="container reveal">
+  <div class="section-head">
+   <div class="eyebrow">11 / MESSAGE WALL</div>
+   <h2>Dinding <span class="red">pesan.</span></h2>
+   <p class="desc">Pesan, kesan, atau sapaan untuk teman sekelas.</p>
+  </div>
+  <div class="card">
+   <label>Namamu</label>
+   <input class="field" id="messageName" placeholder="Tulis namamu">
+   <label>Pesan</label>
+   <textarea class="field" id="messageText" maxlength="200" rows="3" placeholder="Tulis pesanmu..."></textarea>
+   <div class="counter"><span id="messageCount">0</span>/200</div>
+   <button class="btn btn-primary" id="sendMessage">Tempel pesan ↗</button>
+   <div id="messageList" class="message-list"></div>
+  </div>
+ </div>
+</section>
+
+<!-- TIKTOK -->
+<section id="tiktok">
+ <div class="container reveal">
+  <div class="section-head">
+   <div class="eyebrow">12 / TIKTOK CLASS</div>
+   <h2>TikTok <span class="red">kelas.</span></h2>
+   <p class="desc">Video dan momen kelas X TBSM 2 ada di sini.</p>
+  </div>
+  <div class="tiktok">
+   <div class="tiktok-logo">♪</div>
+   <div class="tiktok-content">
+    <div class="eyebrow">FOLLOW OUR JOURNEY</div>
+    <h3 style="font-size:22px;margin:7px 0">X TBSM_2</h3>
+    <p class="desc">@xtbsm2utum</p>
+   </div>
+   <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="btn btn-primary">Buka TikTok ↗</a>
+  </div>
+ </div>
+</section>
+
+<!-- CREATOR -->
+<section id="creator">
+ <div class="container reveal" style="text-align:center">
+  <div class="eyebrow">13 / THE MAKER</div>
+  <p class="desc" style="margin-top:15px">Website ini dirancang dan dibuat oleh</p>
+  <h2><span class="red">ILYAS ALFARIZI</span></h2>
+  
+  <p class="desc">Siswa X TBSM 2 · SMK Muhammadiyah 7 Gondanglegi</p>
+  <div class="buttons" style="justify-content:center">
+   <span class="btn">DESIGN</span>
+   <span class="btn">CODE</span>
+   <span class="btn">DOCUMENTATION</span>
+  </div>
+ </div>
+</section>
+
+<!-- FOOTER -->
+<section style="padding:65px 0 40px">
+ <div class="container reveal" style="text-align:center">
+  <div class="eyebrow">14 / KEEP THE MEMORY</div>
+  <h2>Hari ini menjadi<br><span class="red">kenangan esok hari.</span></h2>
+  <p class="desc">Setiap perjalanan punya ceritanya sendiri. Terima kasih sudah menjadi bagian dari cerita X TBSM 2.</p>
+  <a href="#home" class="btn btn-primary" style="margin-top:22px">Kembali ke atas ↑</a>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-brand">X <span class="red">TBSM 2</span></div>
+  <p>© 2026 X TBSM 2 · SMK MUHAMMADIYAH 7 GONDANGLEGI</p>
+  <p>ONE CLASS. ONE STORY.</p>
+ </div>
+</footer>
+
+<!-- MUSIC PLAYER -->
+<div class="music-player">
+ <button id="prevMusic" aria-label="Lagu sebelumnya">‹</button>
+ <button id="playMusic" aria-label="Putar musik">▶</button>
+ <button id="nextMusic" aria-label="Lagu berikutnya">›</button>
+ <div><small id="musicTitle">CLASS PLAYLIST</small><br><small id="musicStatus">MUSIC OFF</small></div>
+ <input type="range" id="volume" min="0" max="1" step=".05" value=".25" aria-label="Volume">
+</div>
+<audio id="audio" preload="none"></audio>
+
+<button id="topBtn" aria-label="Kembali ke atas">↑</button>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+// MENU
+const menuBtn = document.getElementById("menuBtn");
+const menuPanel = document.getElementById("menuPanel");
+
+if(menuBtn && menuPanel){
+ menuBtn.addEventListener("click",()=>{
+  menuPanel.classList.toggle("open");
+ });
+ menuPanel.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>menuPanel.classList.remove("open"));
+ });
+}
+
+// SCROLL ANIMATION
+const revealElements = document.querySelectorAll(".reveal");
+
+if("IntersectionObserver" in window){
+ const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("visible");
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.12});
+
+ revealElements.forEach(el=>observer.observe(el));
+}else{
+ revealElements.forEach(el=>el.classList.add("visible"));
+}
+
+// BACK TO TOP
+const topBtn = document.getElementById("topBtn");
+window.addEventListener("scroll",()=>{
+ if(topBtn) topBtn.style.display = window.scrollY > 500 ? "block":"none";
+});
+if(topBtn) topBtn.addEventListener("click",()=>{
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+
+// DAFTAR ANGGOTA
+const names = [
+ "Nama Siswa 01","Nama Siswa 02","Nama Siswa 03","Nama Siswa 04",
+ "Nama Siswa 05","Nama Siswa 06","Nama Siswa 07","Nama Siswa 08",
+ "Nama Siswa 09","Nama Siswa 10","Nama Siswa 11","Nama Siswa 12",
+ "Nama Siswa 13","Nama Siswa 14","Nama Siswa 15","Nama Siswa 16",
+ "Nama Siswa 17","Nama Siswa 18","Nama Siswa 19","Nama Siswa 20"
+];
+
+const memberList = document.getElementById("memberList");
+const searchMember = document.getElementById("searchMember");
+
+function renderMembers(query=""){
+ memberList.innerHTML="";
+ names.forEach((name,i)=>{
+  if(!name.toLowerCase().includes(query.toLowerCase())) return;
+  const div=document.createElement("div");
+  div.className="member";
+  const number=document.createElement("span");
+  number.textContent=String(i+1).padStart(2,"0");
+  div.append(number,document.createTextNode(name));
+  memberList.appendChild(div);
+ });
+}
+renderMembers();
+
+if(searchMember){
+ searchMember.addEventListener("input",e=>renderMembers(e.target.value));
+}
+
+// DROPDOWN APRESIASI
+const appName=document.getElementById("appName");
+names.forEach(name=>{
+ const option=document.createElement("option");
+ option.value=name;
+ option.textContent=name;
+ appName.appendChild(option);
+});
+
+document.getElementById("makeApp").addEventListener("click",()=>{
+ const name=appName.value;
+ const type=document.getElementById("appType").value;
+ const result=document.createElement("div");
+ result.className="result-card";
+ const title=document.createElement("h3");
+ title.textContent="✳ "+type;
+ const desc=document.createElement("p");
+ desc.textContent="Apresiasi untuk "+name+". Terus jadi pribadi yang baik!";
+ result.append(title,desc);
+ document.getElementById("appResults").prepend(result);
+});
+
+// SECRET ROOM
+document.getElementById("secretBtn").addEventListener("click",()=>{
+ document.getElementById("secretMessage").classList.add("show");
+});
+document.getElementById("closeSecret").addEventListener("click",()=>{
+ document.getElementById("secretMessage").classList.remove("show");
+});
+
+// AGENDA
+const agendaList=document.getElementById("agendaList");
+let agendas=JSON.parse(localStorage.getItem("xtbs2_agenda")||"[]");
+
+function renderAgenda(){
+ agendaList.innerHTML="";
+ if(!agendas.length){
+  agendaList.textContent="Belum ada agenda. Tambahkan kegiatan pertama.";
+  return;
+ }
+ agendas.forEach((item,index)=>{
+  const row=document.createElement("div");
+  row.className="agenda-item";
+  const info=document.createElement("div");
+  const title=document.createElement("strong");
+  title.textContent=item.name;
+  const date=document.createElement("p");
+  date.textContent=item.date+" · "+item.note;
+  date.style.color="var(--muted)";
+  info.append(title,date);
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="Hapus";
+  del.addEventListener("click",()=>{
+   agendas.splice(index,1);
+   saveAgenda();
+  });
+  row.append(info,del);
+  agendaList.append(row);
+ });
+}
+function saveAgenda(){
+ localStorage.setItem("xtbs2_agenda",JSON.stringify(agendas));
+ renderAgenda();
+}
+document.getElementById("addAgenda").addEventListener("click",()=>{
+ const name=document.getElementById("agendaName").value.trim();
+ const date=document.getElementById("agendaDate").value;
+ const note=document.getElementById("agendaNote").value.trim();
+ if(!name||!date){alert("Isi nama kegiatan dan tanggal terlebih dahulu.");return;}
+ agendas.push({name,date,note});
+ saveAgenda();
+ document.getElementById("agendaName").value="";
+ document.getElementById("agendaDate").value="";
+ document.getElementById("agendaNote").value="";
+});
+document.getElementById("clearAgenda").addEventListener("click",()=>{
+ if(confirm("Hapus semua agenda?")){
+  agendas=[];
+  saveAgenda();
+ }
+});
+renderAgenda();
+
+// DINDING PESAN
+const messageText=document.getElementById("messageText");
+const messageCount=document.getElementById("messageCount");
+const messageList=document.getElementById("messageList");
+let messages=JSON.parse(localStorage.getItem("xtbs2_messages")||"[]");
+
+messageText.addEventListener("input",()=>{
+ messageCount.textContent=messageText.value.length;
+});
+
+function renderMessages(){
+ messageList.innerHTML="";
+ messages.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="message-item";
+  const name=document.createElement("strong");
+  name.textContent=item.name;
+  const text=document.createElement("p");
+  text.textContent=item.text;
+  text.style.marginTop="7px";
+  div.append(name,text);
+  messageList.appendChild(div);
+ });
+}
+document.getElementById("sendMessage").addEventListener("click",()=>{
+ const name=document.getElementById("messageName").value.trim();
+ const text=messageText.value.trim();
+ if(!name||!text){alert("Isi nama dan pesan terlebih dahulu.");return;}
+ messages.unshift({name,text});
+ messages=messages.slice(0,50);
+ localStorage.setItem("xtbs2_messages",JSON.stringify(messages));
+ messageText.value="";
+ messageCount.textContent="0";
+ renderMessages();
+});
+renderMessages();
+
+// HARI OTOMATIS
+const today=new Date().getDay();
+const dayNumber=today===0?0:today;
+document.querySelectorAll(".day").forEach(day=>{
+ if(Number(day.dataset.day)===dayNumber){
+  day.classList.add("today");
+ }
+});
+
+// MUSIC PLAYER
+const audio=document.getElementById("audio");
+const playBtn=document.getElementById("playMusic");
+const volume=document.getElementById("volume");
+const musicStatus=document.getElementById("musicStatus");
+const musicTitle=document.getElementById("musicTitle");
+
+const playlist=[
+ {name:"TRACK 01",src:"lagu.mp3"},
+ {name:"TRACK 02",src:"lagu2.mp3"},
+ {name:"TRACK 03",src:"lagu3.mp3"}
+];
+
+let currentTrack=0;
+
+function loadTrack(){
+ audio.src=playlist[currentTrack].src;
+ musicTitle.textContent=playlist[currentTrack].name;
+ musicStatus.textContent="MUSIC OFF";
+ playBtn.textContent="▶";
+}
+async function playMusic(){
+ try{
+  if(audio.paused){
+   await audio.play();
+   playBtn.textContent="Ⅱ";
+   musicStatus.textContent="NOW PLAYING";
+  }else{
+   audio.pause();
+   playBtn.textContent="▶";
+   musicStatus.textContent="PAUSED";
+  }
+ }catch(error){
+  musicStatus.textContent="FILE MUSIK BELUM ADA";
+ }
+}
+playBtn.addEventListener("click",playMusic);
+
+function changeTrack(direction){
+ currentTrack=(currentTrack+direction+playlist.length)%playlist.length;
+ loadTrack();
+ playMusic();
+}
+document.getElementById("prevMusic").addEventListener("click",()=>changeTrack(-1));
+document.getElementById("nextMusic").addEventListener("click",()=>changeTrack(1));
+
+volume.addEventListener("input",()=>{
+ audio.volume=Number(volume.value);
+});
+audio.volume=.25;
+audio.addEventListener("ended",()=>changeTrack(1));
+loadTrack();
+
+});
+</script>
+</body>
+  </html>
